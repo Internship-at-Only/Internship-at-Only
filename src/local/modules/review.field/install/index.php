@@ -1,13 +1,14 @@
 <?php
 
+use Bitrix\Main\EventManager;
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\ModuleManager;
 
 Loc::loadMessages(__FILE__);
 
-class complex_fields extends CModule
+class review_field extends CModule
 {
-    public $MODULE_ID = 'complex.fields';
+    public $MODULE_ID = 'review.field';
     public $MODULE_VERSION;
     public $MODULE_VERSION_DATE;
     public $MODULE_NAME;
@@ -30,9 +31,8 @@ class complex_fields extends CModule
     {
         ModuleManager::registerModule($this->MODULE_ID);
         $this->InstallDB();
+        $this->InstallEvents();
         $this->InstallFiles();
-
-        ModuleManager::registerModule($this->MODULE_ID);
     }
 
     public function DoUninstall()
@@ -62,6 +62,52 @@ class complex_fields extends CModule
 
     public function uninstallFiles()
     {
+        return true;
+    }
+
+    function InstallEvents()
+    {
+        $eventManager = EventManager::getInstance();
+
+        $eventManager->registerEventHandler(
+            'iblock',
+            'OnIBlockPropertyBuildList',
+            $this->MODULE_ID,
+            '\Review\Field\ReviewCProp',
+            'GetUserTypeDescription'
+        );
+
+        $eventManager->registerEventHandler(
+            'main',
+            'OnUserTypeBuildList',
+            $this->MODULE_ID,
+            '\Review\Field\UserField\ReviewUF',
+            'GetUserTypeDescription'
+        );
+
+        return true;
+    }
+
+    function UnInstallEvents()
+    {
+        $eventManager = EventManager::getInstance();
+
+        $eventManager->unRegisterEventHandler(
+            'iblock',
+            'OnIBlockPropertyBuildList',
+            $this->MODULE_ID,
+            '\Review\Field\ReviewCProp',
+            'GetUserTypeDescription'
+        );
+
+        $eventManager->unRegisterEventHandler(
+            'main',
+            'OnUserTypeBuildList',
+            $this->MODULE_ID,
+            '\Review\Field\UserField\ReviewUF',
+            'GetUserTypeDescription'
+        );
+
         return true;
     }
 }
