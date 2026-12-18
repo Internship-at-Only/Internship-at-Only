@@ -1,0 +1,33 @@
+{
+  "name": "alexander_yurtaev/local",
+  "description": "description",
+  "minimum-stability": "stable",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "alexander_yurtaev",
+      "email": "alexander.yurtaev@example.com"
+    }
+  ],
+  "vendor-dir": "local/vendor",
+  "require": {
+    "arhitector/yandex": "^2.3.0",
+    "php-http/message-factory": "^v1.0"
+  },
+  "config": {
+    "platform": {
+      "php": "8.3.0"
+    },
+    "policy": {
+      "advisories": {
+        "ignore-id": [
+          "PKSA-yzqp-9p72-qzk2",
+          "PKSA-yg4s-vh6g-jnyh"
+        ]
+      }
+    },
+    "allow-plugins": {
+      "php-http/discovery": true
+    }
+  }
+}
